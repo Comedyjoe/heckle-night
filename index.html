@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17121d">
+  <meta name="description" content="A tiny comedy club, one brave comic, and an audience with excellent aim. You call the shots at Heckle Night.">
+  <title>Heckle Night — your comedy club, your rules</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="Heckle Night home">
+        <span class="brand-icon" aria-hidden="true">✳</span>
+        <span>HECKLE<span class="wordmark-light">NIGHT</span></span>
+      </a>
+      <div class="club-tag"><span class="tiny-star">✦</span> THE TINSEL ROOM <span class="tag-divider">/</span> EST. TONIGHT</div>
+      <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" title="Toggle sound effects">
+        <span aria-hidden="true" id="sound-icon">♪</span><span id="sound-label">SOUND OFF</span>
+      </button>
+    </header>
+
+    <main id="home">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="live-dot"></span> DOORS OPEN · SHOW IN PROGRESS</div>
+        <h1 id="page-title">One mic. <span>Zero mercy.</span></h1>
+        <p>Our comic is giving it their best. The crowd? Has opinions.<br class="desktop-break"> You decide what happens next.</p>
+      </section>
+
+      <section class="game-layout" aria-label="Interactive comedy show">
+        <div class="stage-column">
+          <div class="stage-topline"><span><span class="live-dot"></span> LIVE FROM THE TINSEL ROOM</span><span class="show-number">TONIGHT'S SET <b id="set-number">01</b> / 03</span></div>
+          <div class="stage" id="stage" aria-label="Comedy club stage">
+            <div class="curtain curtain-left" aria-hidden="true"></div><div class="curtain curtain-right" aria-hidden="true"></div>
+            <div class="spotlight spotlight-one" aria-hidden="true"></div><div class="spotlight spotlight-two" aria-hidden="true"></div>
+            <div class="neon-sign" aria-hidden="true"><span>LAUGH</span><span class="neon-small">OR ELSE*</span></div>
+            <div class="stage-scene">
+              <div class="comic-wrap" id="comic-wrap">
+                <div class="comic-bubble" id="comic-bubble" aria-live="polite">Tough room. I can work with tough.</div>
+                <div class="comic" id="comic" aria-label="The comedian">😎</div>
+                <div class="mic-stand" aria-hidden="true"><span class="mic-head">●</span><span class="mic-pole"></span><span class="mic-base"></span></div>
+              </div>
+              <div class="stage-floor"></div>
+            </div>
+            <div class="audience audience-back" aria-hidden="true"><span>🙋</span><span>🙆</span><span>🙋🏻</span><span>🙋🏽</span><span>🙆🏻</span><span>🙋🏾</span><span>🙋</span><span>🙆🏽</span><span>🙋🏻</span><span>🙋🏿</span><span>🙋🏼</span></div>
+            <div class="audience audience-front" aria-hidden="true"><span>🙋🏼</span><span>🙋🏽</span><span>🙆🏿</span><span>🙋🏻</span><span>🙋🏾</span><span>🙋🏼</span><span>🙆</span><span>🙋🏿</span><span>🙋🏽</span><span>🙋🏻</span><span>🙋🏼</span><span>🙋🏾</span></div>
+            <div class="stage-caption" id="stage-caption" aria-live="polite"><span class="caption-star">✦</span> The crowd is watching. Make your move.</div>
+          </div>
+          <div class="stage-footer"><span><span class="status-pip"></span> ALL PROJECTILES ARE 100% PLUSH</span><span>NO COMICS WERE HARMED <span aria-hidden="true">♥</span></span></div>
+        </div>
+
+        <aside class="control-panel" aria-label="Audience controls">
+          <div class="panel-kicker">YOUR SEAT, YOUR POWER <span>✦</span></div>
+          <div class="joke-card">
+            <div class="joke-label"><span class="mini-mic">●</span> THE COMIC'S JOKE</div>
+            <p class="joke-text" id="joke-text" aria-live="polite">I started a band called 1023 Megabytes…</p>
+            <p class="joke-punchline" id="joke-punchline">We still haven't gotten a gig.</p>
+          </div>
+          <div class="reaction-heading"><span>WELL? WHAT DO YOU THINK?</span><span class="reaction-hint">BE HONEST(ISH)</span></div>
+          <div class="action-list">
+            <button class="reaction-button laugh-button" id="laugh-button" type="button">
+              <span class="action-emoji" aria-hidden="true">😂</span><span class="action-copy"><strong>Okay, that got me</strong><small>Give the comic some love</small></span><span class="action-arrow" aria-hidden="true">↗</span>
+            </button>
+            <div class="throw-label"><span>OR THROW A PLUSH</span><span class="throw-label-line"></span></div>
+            <div class="throw-grid">
+              <button class="throw-button" data-item="tomato" type="button" aria-label="Throw a plush tomato"><span aria-hidden="true">🍅</span><small>Tomato</small></button>
+              <button class="throw-button" data-item="sock" type="button" aria-label="Throw a stinky sock"><span aria-hidden="true">🧦</span><small>Stinky sock</small></button>
+              <button class="throw-button" data-item="chicken" type="button" aria-label="Throw a rubber chicken"><span aria-hidden="true">🐔</span><small>Rubber chicken</small></button>
+            </div>
+          </div>
+          <div class="panel-bottom">
+            <div class="score-block"><span class="score-label">ROOM SCORE</span><div class="score-row"><strong id="score">50</strong><span>/ 100</span><span class="score-mood" id="score-mood">😐</span></div></div>
+            <div class="score-meter" role="meter" aria-label="Room score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="score-meter"><span id="score-fill"></span></div>
+            <div class="panel-note" id="panel-note" aria-live="polite">Pick a reaction. The comic can take it.</div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom-row" aria-label="Show information">
+        <div class="how-to"><span class="how-icon" aria-hidden="true">✳</span><div><strong>YOU RUN THE ROOM</strong><p>Laugh, heckle, or launch a plush. See if the comic can win you back.</p></div></div>
+        <div class="set-progress"><span class="progress-label">COMIC'S COURAGE</span><div class="progress-dots" aria-label="Three jokes in the set"><span class="progress-dot active" id="dot-1"></span><span class="progress-dot" id="dot-2"></span><span class="progress-dot" id="dot-3"></span></div><button class="next-button" id="next-button" type="button" disabled>Next joke <span aria-hidden="true">→</span></button></div>
+      </section>
+      <footer><span>HECKLE NIGHT © 2025</span><span>GOOD VIBES. SOFT AMMO. GREAT COMEBACKS.</span><button id="reset-button" type="button">START OVER ↺</button></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
