@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root{color-scheme:dark;--ink:#f7f1e7;--muted:#a59ba7;--night:#17121d;--panel:#211b28;--line:#39303d;--pink:#ff547c;--yellow:#f9d66b;--green:#9fdfaf;--mono:'DM Mono',monospace;--display:'Space Grotesk',sans-serif;--body:'DM Sans',sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(ellipse at 50% 12%,#302331 0,#1d1722 45%,var(--night) 78%);color:var(--ink);font-family:var(--body);min-height:100vh}
